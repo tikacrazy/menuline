@@ -9,4 +9,5 @@
 @property (nonatomic, copy) void (^onImportFromHiddenBar)(void);
 @property (nonatomic, copy) BOOL (^canImportFromHiddenBar)(void);
 
+- (void)refresh;
 @end

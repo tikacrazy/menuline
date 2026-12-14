@@ -6,6 +6,9 @@ and this project follows [Semantic Versioning](https://semver.org/spec/v2.0.0.ht
 
 ## [Unreleased]
 
+### Changed
+- Redesigned Settings window in the style of macOS System Settings: grouped cards and switches.
+
 ## [1.1.0] - 2026-12-14
 
 ### Added

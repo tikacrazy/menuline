@@ -24,8 +24,6 @@
 "Hide Icons" = "Ẩn icon";
 "Hide icons at launch" = "Ẩn icon khi mở app";
 "Hide menu bar icons you don't need.\nFree and open source (MIT).\ngithub.com/tikacrazy/menuline" = "Ẩn các icon không cần thiết trên menu bar.\nMiễn phí và mã nguồn mở (MIT).\ngithub.com/tikacrazy/menuline";
-"Hide or show icons:" = "Ẩn hoặc hiện icon:";
-"Hide the icons again after:" = "Tự ẩn lại sau:";
 "Hiding" = "Ẩn icon";
 "Hold ⌘ and drag icons left of the | line to hide them" = "Giữ ⌘ và kéo icon sang trái vạch | để ẩn";
 "Hold ⌘ and drag icons left of this line to hide them" = "Giữ ⌘ và kéo icon sang trái vạch này để ẩn nó";
@@ -62,3 +60,6 @@
 "⚠️ %lu icon(s) don't fit next to the notch" = "⚠️ %lu icon không đủ chỗ cạnh tai thỏ";
 "⚠️ The | line is right of the arrow: ⌘-drag it to the left" = "⚠️ Vạch | đang ở bên phải mũi tên: ⌘-kéo nó sang trái";
 "⚠️ The ‖ line must be left of the | line: ⌘-drag it to the left" = "⚠️ Vạch ‖ phải nằm bên trái vạch |: giữ ⌘ và kéo nó sang trái";
+"Version %@" = "Phiên bản %@";
+"Hide the menu bar icons you don't need" = "Ẩn bớt các icon không cần trên menu bar";
+"Shortcut to hide or show icons" = "Phím tắt ẩn/hiện icon";

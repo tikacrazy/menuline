@@ -24,8 +24,6 @@
 "Hide Icons" = "Masquer les icônes";
 "Hide icons at launch" = "Masquer les icônes au lancement";
 "Hide menu bar icons you don't need.\nFree and open source (MIT).\ngithub.com/tikacrazy/menuline" = "Masquez les icônes de la barre des menus dont vous n’avez pas besoin.\nGratuit et open source (MIT).\ngithub.com/tikacrazy/menuline";
-"Hide or show icons:" = "Masquer ou afficher les icônes :";
-"Hide the icons again after:" = "Masquer de nouveau les icônes après :";
 "Hiding" = "Masquage";
 "Hold ⌘ and drag icons left of the | line to hide them" = "Maintenez ⌘ et faites glisser des icônes à gauche de la ligne | pour les masquer";
 "Hold ⌘ and drag icons left of this line to hide them" = "Maintenez ⌘ et faites glisser des icônes à gauche de cette ligne pour les masquer";
@@ -62,3 +60,6 @@
 "⚠️ %lu icon(s) don't fit next to the notch" = "⚠️ %lu icône(s) ne tiennent pas à côté de l’encoche";
 "⚠️ The | line is right of the arrow: ⌘-drag it to the left" = "⚠️ La ligne | est à droite de la flèche : faites-la glisser avec ⌘ vers la gauche";
 "⚠️ The ‖ line must be left of the | line: ⌘-drag it to the left" = "⚠️ La ligne ‖ doit être à gauche de la ligne | : faites-la glisser avec ⌘ vers la gauche";
+"Version %@" = "Version %@";
+"Hide the menu bar icons you don't need" = "Masquez les icônes de la barre des menus inutiles";
+"Shortcut to hide or show icons" = "Raccourci pour masquer ou afficher les icônes";

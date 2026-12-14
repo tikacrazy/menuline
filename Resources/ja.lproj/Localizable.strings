@@ -24,8 +24,6 @@
 "Hide Icons" = "アイコンを隠す";
 "Hide icons at launch" = "起動時にアイコンを隠す";
 "Hide menu bar icons you don't need.\nFree and open source (MIT).\ngithub.com/tikacrazy/menuline" = "不要なメニューバーアイコンを隠します。\n無料のオープンソース（MIT）。\ngithub.com/tikacrazy/menuline";
-"Hide or show icons:" = "アイコンを隠す／表示：";
-"Hide the icons again after:" = "アイコンを再び隠すまで：";
 "Hiding" = "非表示";
 "Hold ⌘ and drag icons left of the | line to hide them" = "⌘を押しながらアイコンを | 線の左へドラッグすると隠れます";
 "Hold ⌘ and drag icons left of this line to hide them" = "⌘を押しながらアイコンをこの線の左へドラッグすると隠れます";
@@ -62,3 +60,6 @@
 "⚠️ %lu icon(s) don't fit next to the notch" = "⚠️ %lu 個のアイコンがノッチの横に収まりません";
 "⚠️ The | line is right of the arrow: ⌘-drag it to the left" = "⚠️ | 線が矢印の右にあります：⌘を押しながら左へドラッグしてください";
 "⚠️ The ‖ line must be left of the | line: ⌘-drag it to the left" = "⚠️ ‖ 線は | 線の左に置く必要があります：⌘を押しながら左へドラッグしてください";
+"Version %@" = "バージョン %@";
+"Hide the menu bar icons you don't need" = "不要なメニューバーアイコンを隠す";
+"Shortcut to hide or show icons" = "アイコンを隠す／表示するショートカット";

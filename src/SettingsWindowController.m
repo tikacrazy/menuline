@@ -2,18 +2,19 @@
 #import "MenulinePrefs.h"
 #import "ShortcutRecorder.h"
 #import "Localization.h"
+#import "SettingsKit.h"
 #import <ServiceManagement/ServiceManagement.h>
 
 @interface SettingsWindowController () <NSWindowDelegate>
 @end
 
 @implementation SettingsWindowController {
-    NSButton *_launchAtLogin;
-    NSButton *_collapseOnLaunch;
-    NSButton *_checkUpdates;
+    NSSwitch *_launchAtLogin;
+    NSSwitch *_collapseOnLaunch;
+    NSSwitch *_checkUpdates;
     NSPopUpButton *_autoCollapse;
-    NSButton *_showOnHover;
-    NSButton *_alwaysHidden;
+    NSSwitch *_showOnHover;
+    NSSwitch *_alwaysHidden;
     ShortcutRecorder *_recorder;
     NSButton *_importButton;
 }
@@ -30,11 +31,14 @@ static NSArray<NSNumber *> *AutoCollapseChoices(void) {
 }
 
 - (instancetype)init {
-    NSWindow *window = [[NSWindow alloc] initWithContentRect:NSMakeRect(0, 0, 480, 500)
-                                                   styleMask:NSWindowStyleMaskTitled | NSWindowStyleMaskClosable
+    NSWindow *window = [[NSWindow alloc] initWithContentRect:NSMakeRect(0, 0, 540, 500)
+                                                   styleMask:NSWindowStyleMaskTitled | NSWindowStyleMaskClosable | NSWindowStyleMaskFullSizeContentView
                                                      backing:NSBackingStoreBuffered
                                                        defer:YES];
     window.title = L(@"Menuline Settings");
+    window.titlebarAppearsTransparent = YES;
+    window.titleVisibility = NSWindowTitleHidden;
+    window.movableByWindowBackground = YES;
     window.releasedWhenClosed = NO;
     self = [super initWithWindow:window];
     if (self) {
@@ -44,33 +48,13 @@ static NSArray<NSNumber *> *AutoCollapseChoices(void) {
     return self;
 }
 
-- (NSTextField *)sectionLabel:(NSString *)title {
-    NSTextField *l = [NSTextField labelWithString:title];
-    l.font = [NSFont systemFontOfSize:13 weight:NSFontWeightSemibold];
-    return l;
-}
-
-- (NSTextField *)noteLabel:(NSString *)text {
-    NSTextField *l = [NSTextField wrappingLabelWithString:text];
-    l.font = [NSFont systemFontOfSize:11];
-    l.textColor = [NSColor secondaryLabelColor];
-    [l.widthAnchor constraintEqualToConstant:400].active = YES;
-    return l;
-}
-
-- (NSView *)indented:(NSView *)view {
-    NSStackView *row = [NSStackView stackViewWithViews:@[view]];
-    row.edgeInsets = NSEdgeInsetsMake(0, 20, 0, 0);
-    return row;
-}
-
 - (void)buildUI {
-    _launchAtLogin = [NSButton checkboxWithTitle:L(@"Launch at login") target:self action:@selector(toggleLogin:)];
-    _collapseOnLaunch = [NSButton checkboxWithTitle:L(@"Hide icons at launch") target:self action:@selector(toggleCollapseOnLaunch:)];
-    _checkUpdates = [NSButton checkboxWithTitle:L(@"Check for updates automatically") target:self action:@selector(toggleUpdates:)];
+    NSString *version = [[NSBundle mainBundle] objectForInfoDictionaryKey:@"CFBundleShortVersionString"] ?: @"";
+
+    _launchAtLogin = [SettingsKit switchWithTarget:self action:@selector(toggleLogin:)];
+    _collapseOnLaunch = [SettingsKit switchWithTarget:self action:@selector(toggleCollapseOnLaunch:)];
+    _checkUpdates = [SettingsKit switchWithTarget:self action:@selector(toggleUpdates:)];
     NSButton *checkNow = [NSButton buttonWithTitle:L(@"Check Now") target:self action:@selector(checkNow:)];
-    checkNow.controlSize = NSControlSizeSmall;
-    NSStackView *updatesRow = [NSStackView stackViewWithViews:@[_checkUpdates, checkNow]];
 
     _autoCollapse = [[NSPopUpButton alloc] initWithFrame:NSZeroRect pullsDown:NO];
     for (NSNumber *n in AutoCollapseChoices()) {
@@ -79,48 +63,53 @@ static NSArray<NSNumber *> *AutoCollapseChoices(void) {
     }
     _autoCollapse.target = self;
     _autoCollapse.action = @selector(changeAutoCollapse:);
-    NSStackView *autoRow = [NSStackView stackViewWithViews:@[[NSTextField labelWithString:L(@"Hide the icons again after:")], _autoCollapse]];
 
-    _showOnHover = [NSButton checkboxWithTitle:L(@"Show hidden icons when the pointer rests on the arrow") target:self action:@selector(toggleHover:)];
-    _alwaysHidden = [NSButton checkboxWithTitle:L(@"Add an \"always hidden\" section") target:self action:@selector(toggleAlwaysHidden:)];
-    NSTextField *alwaysNote = [self noteLabel:L(@"A second line appears left of the | line. Icons left of it stay hidden even when you show the others. ⌥-click the arrow to see them.")];
+    _showOnHover = [SettingsKit switchWithTarget:self action:@selector(toggleHover:)];
+    _alwaysHidden = [SettingsKit switchWithTarget:self action:@selector(toggleAlwaysHidden:)];
 
-    _recorder = [[ShortcutRecorder alloc] initWithFrame:NSMakeRect(0, 0, 200, 28)];
-    [_recorder.widthAnchor constraintEqualToConstant:200].active = YES;
+    _recorder = [[ShortcutRecorder alloc] initWithFrame:NSMakeRect(0, 0, 180, 28)];
+    [_recorder.widthAnchor constraintEqualToConstant:180].active = YES;
     _recorder.onChange = ^(NSInteger code, NSEventModifierFlags mods) {
         [MenulinePrefs setHotkeyKeyCode:code modifiers:mods];
     };
-    NSStackView *shortcutRow = [NSStackView stackViewWithViews:@[[NSTextField labelWithString:L(@"Hide or show icons:")], _recorder]];
-    NSTextField *shortcutNote = [self noteLabel:L(@"Click the button, then press the keys. Press Delete to remove the shortcut.")];
 
-    _importButton = [NSButton buttonWithTitle:L(@"Import Layout from Hidden Bar") target:self action:@selector(importHiddenBar:)];
-    NSTextField *importNote = [self noteLabel:L(@"Copies where Hidden Bar's arrow and lines were, so the same icons stay hidden. Menuline restarts to apply it.")];
+    _importButton = [NSButton buttonWithTitle:L(@"Import and Restart") target:self action:@selector(importHiddenBar:)];
 
     NSArray<NSView *> *views = @[
-        [self sectionLabel:L(@"General")], [self indented:_launchAtLogin], [self indented:_collapseOnLaunch], [self indented:updatesRow],
-        [self sectionLabel:L(@"Hiding")], [self indented:autoRow], [self indented:_showOnHover], [self indented:_alwaysHidden], [self indented:alwaysNote],
-        [self sectionLabel:L(@"Keyboard Shortcut")], [self indented:shortcutRow], [self indented:shortcutNote],
-        [self sectionLabel:L(@"Switching from Hidden Bar")], [self indented:_importButton], [self indented:importNote],
+        [SettingsKit headerWithTitle:@"Menuline" subtitle:L(@"Hide the menu bar icons you don't need")],
+
+        [SettingsKit sectionTitle:L(@"General") symbol:@"gearshape.fill" color:[NSColor systemGrayColor]],
+        [SettingsKit cardWithRows:@[
+            [SettingsKit rowWithTitle:L(@"Launch at login") subtitle:nil control:_launchAtLogin],
+            [SettingsKit rowWithTitle:L(@"Check for updates automatically") subtitle:nil control:_checkUpdates],
+            [SettingsKit rowWithTitle:[NSString stringWithFormat:L(@"Version %@"), version] subtitle:nil control:checkNow],
+        ]],
+
+        [SettingsKit sectionTitle:L(@"Hiding") symbol:@"eye.slash.fill" color:[NSColor systemBlueColor]],
+        [SettingsKit cardWithRows:@[
+            [SettingsKit rowWithTitle:L(@"Hide icons at launch") subtitle:nil control:_collapseOnLaunch],
+            [SettingsKit rowWithTitle:L(@"Auto-Hide After") subtitle:nil control:_autoCollapse],
+            [SettingsKit rowWithTitle:L(@"Show hidden icons when the pointer rests on the arrow") subtitle:nil control:_showOnHover],
+            [SettingsKit rowWithTitle:L(@"Add an \"always hidden\" section")
+                             subtitle:L(@"A second line appears left of the | line. Icons left of it stay hidden even when you show the others. ⌥-click the arrow to see them.")
+                              control:_alwaysHidden],
+        ]],
+
+        [SettingsKit sectionTitle:L(@"Keyboard Shortcut") symbol:@"keyboard.fill" color:[NSColor systemPurpleColor]],
+        [SettingsKit cardWithRows:@[
+            [SettingsKit rowWithTitle:L(@"Shortcut to hide or show icons")
+                             subtitle:L(@"Click the button, then press the keys. Press Delete to remove the shortcut.")
+                              control:_recorder],
+        ]],
+
+        [SettingsKit sectionTitle:L(@"Switching from Hidden Bar") symbol:@"arrow.left.arrow.right" color:[NSColor systemOrangeColor]],
+        [SettingsKit cardWithRows:@[
+            [SettingsKit rowWithTitle:L(@"Import Layout from Hidden Bar")
+                             subtitle:L(@"Copies where Hidden Bar's arrow and lines were, so the same icons stay hidden. Menuline restarts to apply it.")
+                              control:_importButton],
+        ]],
     ];
-    NSStackView *stack = [NSStackView stackViewWithViews:views];
-    stack.orientation = NSUserInterfaceLayoutOrientationVertical;
-    stack.alignment = NSLayoutAttributeLeading;
-    stack.spacing = 8;
-    stack.edgeInsets = NSEdgeInsetsMake(20, 24, 24, 24);
-    for (NSUInteger i = 1; i < views.count; i++) {
-        if ([views[i] isKindOfClass:[NSTextField class]] && ((NSTextField *)views[i]).font.pointSize == 13) {
-            [stack setCustomSpacing:18 afterView:views[i - 1]];
-        }
-    }
-    stack.translatesAutoresizingMaskIntoConstraints = NO;
-    NSView *content = self.window.contentView;
-    [content addSubview:stack];
-    [NSLayoutConstraint activateConstraints:@[
-        [stack.leadingAnchor constraintEqualToAnchor:content.leadingAnchor],
-        [stack.trailingAnchor constraintEqualToAnchor:content.trailingAnchor],
-        [stack.topAnchor constraintEqualToAnchor:content.topAnchor],
-    ]];
-    [self.window setContentSize:stack.fittingSize];
+    [SettingsKit installForm:[SettingsKit formWithViews:views width:540] inWindow:self.window];
 }
 
 - (void)refresh {
@@ -146,7 +135,7 @@ static NSArray<NSNumber *> *AutoCollapseChoices(void) {
 
 - (void)windowDidBecomeKey:(NSNotification *)notification { [self refresh]; }
 
-- (void)toggleLogin:(NSButton *)sender {
+- (void)toggleLogin:(NSSwitch *)sender {
     SMAppService *svc = [SMAppService mainAppService];
     NSError *err = nil;
     if (sender.state == NSControlStateValueOn) [svc registerAndReturnError:&err];
@@ -155,14 +144,14 @@ static NSArray<NSNumber *> *AutoCollapseChoices(void) {
     [self refresh];
 }
 
-- (void)toggleCollapseOnLaunch:(NSButton *)sender { MenulinePrefs.collapseOnLaunch = sender.state == NSControlStateValueOn; }
-- (void)toggleUpdates:(NSButton *)sender { MenulinePrefs.checkForUpdatesAutomatically = sender.state == NSControlStateValueOn; }
+- (void)toggleCollapseOnLaunch:(NSSwitch *)sender { MenulinePrefs.collapseOnLaunch = sender.state == NSControlStateValueOn; }
+- (void)toggleUpdates:(NSSwitch *)sender { MenulinePrefs.checkForUpdatesAutomatically = sender.state == NSControlStateValueOn; }
 - (void)checkNow:(id)sender { if (self.onCheckForUpdates) self.onCheckForUpdates(); }
 - (void)changeAutoCollapse:(NSPopUpButton *)sender {
     MenulinePrefs.autoCollapseSeconds = AutoCollapseChoices()[sender.indexOfSelectedItem].integerValue;
 }
-- (void)toggleHover:(NSButton *)sender { MenulinePrefs.showOnHover = sender.state == NSControlStateValueOn; }
-- (void)toggleAlwaysHidden:(NSButton *)sender { MenulinePrefs.alwaysHiddenEnabled = sender.state == NSControlStateValueOn; }
+- (void)toggleHover:(NSSwitch *)sender { MenulinePrefs.showOnHover = sender.state == NSControlStateValueOn; }
+- (void)toggleAlwaysHidden:(NSSwitch *)sender { MenulinePrefs.alwaysHiddenEnabled = sender.state == NSControlStateValueOn; }
 - (void)importHiddenBar:(id)sender { if (self.onImportFromHiddenBar) self.onImportFromHiddenBar(); }
 
 @end

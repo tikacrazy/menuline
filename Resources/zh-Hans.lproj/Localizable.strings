@@ -24,8 +24,6 @@
 "Hide Icons" = "隐藏图标";
 "Hide icons at launch" = "启动时隐藏图标";
 "Hide menu bar icons you don't need.\nFree and open source (MIT).\ngithub.com/tikacrazy/menuline" = "隐藏你不需要的菜单栏图标。\n免费开源（MIT）。\ngithub.com/tikacrazy/menuline";
-"Hide or show icons:" = "隐藏或显示图标：";
-"Hide the icons again after:" = "再次隐藏图标的时间：";
 "Hiding" = "隐藏";
 "Hold ⌘ and drag icons left of the | line to hide them" = "按住 ⌘ 将图标拖到 | 线左侧即可隐藏";
 "Hold ⌘ and drag icons left of this line to hide them" = "按住 ⌘ 将图标拖到这条线左侧即可隐藏";
@@ -62,3 +60,6 @@
 "⚠️ %lu icon(s) don't fit next to the notch" = "⚠️ 有 %lu 个图标放不下刘海旁的空间";
 "⚠️ The | line is right of the arrow: ⌘-drag it to the left" = "⚠️ | 线在箭头右侧：按住 ⌘ 将它拖到左侧";
 "⚠️ The ‖ line must be left of the | line: ⌘-drag it to the left" = "⚠️ ‖ 线必须在 | 线左侧：按住 ⌘ 将它拖到左侧";
+"Version %@" = "版本 %@";
+"Hide the menu bar icons you don't need" = "隐藏不需要的菜单栏图标";
+"Shortcut to hide or show icons" = "隐藏或显示图标的快捷键";
