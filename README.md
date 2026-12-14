@@ -16,10 +16,7 @@
   <img src="https://img.shields.io/badge/license-MIT-22C55E?style=flat-square" alt="MIT license" />
 </p>
 
-<!-- SCREENSHOT PLACEHOLDER: save a screenshot of the menu bar as docs/screenshot.png,
-     then remove these comment markers so the image shows up.
-<p align="center"><img src="docs/screenshot.png" width="760" alt="Menuline screenshot" /></p>
--->
+<p align="center"><img src="docs/screenshot.png" width="760" alt="Menuline: icons left of the divider are shown, then hidden with one click" /></p>
 
 ## Why Menuline?
 
