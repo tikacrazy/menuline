@@ -1,0 +1,16 @@
+/* Menuline — Vietnamese UI strings. Keys are the English strings used in the source. */
+
+"%ld seconds" = "%ld giây";
+"About Menuline" = "Giới thiệu Menuline";
+"Auto-Hide After" = "Tự ẩn lại sau";
+"Hide Icons" = "Ẩn icon";
+"Hide Icons at Launch" = "Ẩn icon khi mở app";
+"Hide menu bar icons you don't need.\nFree and open source (MIT).\ngithub.com/tikacrazy/menuline" = "Ẩn các icon không cần thiết trên menu bar.\nMiễn phí và mã nguồn mở (MIT).\ngithub.com/tikacrazy/menuline";
+"Hold ⌘ and drag icons left of the | line to hide them" = "Giữ ⌘ và kéo icon sang trái vạch | để ẩn";
+"Hold ⌘ and drag icons left of this line to hide them" = "Giữ ⌘ và kéo icon sang trái vạch này để ẩn nó";
+"Launch at Login" = "Khởi động cùng máy";
+"Menuline: click to hide or show, right-click for the menu" = "Menuline: bấm để ẩn/hiện, chuột phải để mở menu";
+"Never" = "Không tự ẩn";
+"Quit Menuline" = "Thoát Menuline";
+"Show Hidden Icons" = "Hiện icon đã ẩn";
+"⚠️ The | line is right of the arrow: ⌘-drag it to the left" = "⚠️ Vạch | đang ở bên phải mũi tên: ⌘-kéo nó sang trái";
