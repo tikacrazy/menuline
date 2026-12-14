@@ -5,6 +5,7 @@
 
 <p align="center">
   <a href="../../releases/latest"><b>⬇️ Download</b></a> ·
+  <a href="https://tikacrazy.github.io/menuline/">🌐 Website</a> ·
   <a href="../../issues">🐛 Report a bug</a> ·
   <a href="../../issues">💡 Request a feature</a>
 </p>
@@ -62,6 +63,14 @@ Sister app: [Taskline](https://github.com/tikacrazy/taskline), a Windows-style t
    ```
 
 On first launch Menuline turns on **Launch at Login** so it is there after a restart. You can turn this off from its right-click menu at any time.
+
+### Homebrew
+
+```bash
+brew tap tikacrazy/tap
+brew trust tikacrazy/tap        # newer Homebrew versions ask you to trust third-party taps once
+brew install --cask menuline
+```
 
 ### Build from source
 
