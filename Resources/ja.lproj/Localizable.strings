@@ -63,3 +63,7 @@
 "Version %@" = "バージョン %@";
 "Hide the menu bar icons you don't need" = "不要なメニューバーアイコンを隠す";
 "Shortcut to hide or show icons" = "アイコンを隠す／表示するショートカット";
+"Language" = "言語";
+"System Default" = "システムのデフォルト";
+"Restart %@ to use the new language?" = "新しい言語を使うために %@ を再起動しますか？";
+"Restart Now" = "今すぐ再起動";

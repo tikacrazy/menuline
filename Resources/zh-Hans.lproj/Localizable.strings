@@ -63,3 +63,7 @@
 "Version %@" = "版本 %@";
 "Hide the menu bar icons you don't need" = "隐藏不需要的菜单栏图标";
 "Shortcut to hide or show icons" = "隐藏或显示图标的快捷键";
+"Language" = "语言";
+"System Default" = "系统默认";
+"Restart %@ to use the new language?" = "要重新启动 %@ 以使用新语言吗？";
+"Restart Now" = "立即重新启动";

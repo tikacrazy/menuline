@@ -63,3 +63,7 @@
 "Version %@" = "Versión %@";
 "Hide the menu bar icons you don't need" = "Oculta los iconos de la barra de menús que no necesitas";
 "Shortcut to hide or show icons" = "Atajo para ocultar o mostrar iconos";
+"Language" = "Idioma";
+"System Default" = "Predeterminado del sistema";
+"Restart %@ to use the new language?" = "¿Reiniciar %@ para usar el nuevo idioma?";
+"Restart Now" = "Reiniciar ahora";

@@ -63,3 +63,7 @@
 "Version %@" = "Version %@";
 "Hide the menu bar icons you don't need" = "Blende Menüleistensymbole aus, die du nicht brauchst";
 "Shortcut to hide or show icons" = "Kurzbefehl zum Aus- und Einblenden";
+"Language" = "Sprache";
+"System Default" = "Systemstandard";
+"Restart %@ to use the new language?" = "%@ neu starten, um die neue Sprache zu verwenden?";
+"Restart Now" = "Jetzt neu starten";

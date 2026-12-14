@@ -63,3 +63,7 @@
 "Version %@" = "Phiên bản %@";
 "Hide the menu bar icons you don't need" = "Ẩn bớt các icon không cần trên menu bar";
 "Shortcut to hide or show icons" = "Phím tắt ẩn/hiện icon";
+"Language" = "Ngôn ngữ";
+"System Default" = "Theo hệ thống";
+"Restart %@ to use the new language?" = "Khởi động lại %@ để dùng ngôn ngữ mới?";
+"Restart Now" = "Khởi động lại ngay";

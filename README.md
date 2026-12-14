@@ -42,7 +42,7 @@ Sister app: [Taskline](https://github.com/tikacrazy/taskline), a Windows-style t
 - **Multiple displays**: works with the menu bar on every display, including the widest one.
 - **Safe by design**: if the divider ends up on the wrong side of the arrow, Menuline refuses to hide instead of hiding its own arrow, and shows how to fix it.
 - **Settings window** and a daily **update check** (can be turned off).
-- **7 languages**: English, Vietnamese, Spanish, French, German, Japanese and Simplified Chinese. The UI follows your macOS language.
+- **7 languages**: English, Vietnamese, Spanish, French, German, Japanese and Simplified Chinese. The UI follows your macOS language, or pick one in Settings.
 
 ## 📋 Requirements
 
