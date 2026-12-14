@@ -6,6 +6,8 @@ and this project follows [Semantic Versioning](https://semver.org/spec/v2.0.0.ht
 
 ## [Unreleased]
 
+## [1.1.1] - 2026-12-14
+
 ### Changed
 - Redesigned Settings window in the style of macOS System Settings: grouped cards and switches.
 
@@ -39,6 +41,7 @@ First public release.
 ### Changed (compared with the private TikaBar builds)
 - Renamed to Menuline, with a new app icon and bundle identifier `io.github.tikacrazy.menuline`.
 
-[Unreleased]: https://github.com/tikacrazy/menuline/compare/v1.1.0...HEAD
+[Unreleased]: https://github.com/tikacrazy/menuline/compare/v1.1.1...HEAD
+[1.1.1]: https://github.com/tikacrazy/menuline/compare/v1.1.0...v1.1.1
 [1.1.0]: https://github.com/tikacrazy/menuline/compare/v1.0.0...v1.1.0
 [1.0.0]: https://github.com/tikacrazy/menuline/releases/tag/v1.0.0
