@@ -6,6 +6,19 @@ and this project follows [Semantic Versioning](https://semver.org/spec/v2.0.0.ht
 
 ## [Unreleased]
 
+## [1.1.0] - 2026-12-14
+
+### Added
+- Global keyboard shortcut to hide or show icons (⌃⌥M by default, changeable in Settings).
+- Optional "show icons on hover": rest the pointer on the arrow to show hidden icons; they hide again when the pointer leaves the menu bar.
+- Optional "always hidden" section: a second line (‖) left of the divider. Icons left of it stay hidden even when you show the others; ⌥-click the arrow to see everything.
+- Notch warning: on MacBooks with a camera notch, Menuline tells you when shown icons don't fit and macOS can't display them.
+- Import from Hidden Bar: copies Hidden Bar's arrow and divider positions so the same icons stay hidden. Done automatically on first launch if Hidden Bar was used before, or from the menu and Settings.
+- Settings window.
+- Update check: Menuline asks GitHub once a day whether a new release is out and offers to open the download page. Can be turned off in Settings.
+- Spanish, French, German, Japanese and Simplified Chinese localizations (machine-assisted; corrections are welcome).
+- Compatibility notes in the README.
+
 ## [1.0.0] - 2026-12-14
 
 First public release.
@@ -23,5 +36,6 @@ First public release.
 ### Changed (compared with the private TikaBar builds)
 - Renamed to Menuline, with a new app icon and bundle identifier `io.github.tikacrazy.menuline`.
 
-[Unreleased]: https://github.com/tikacrazy/menuline/compare/v1.0.0...HEAD
+[Unreleased]: https://github.com/tikacrazy/menuline/compare/v1.1.0...HEAD
+[1.1.0]: https://github.com/tikacrazy/menuline/compare/v1.0.0...v1.1.0
 [1.0.0]: https://github.com/tikacrazy/menuline/releases/tag/v1.0.0

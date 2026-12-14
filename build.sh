@@ -25,6 +25,7 @@ clang -fobjc-arc -O2 -Wall \
     -mmacosx-version-min=13.0 \
     -framework Cocoa \
     -framework ServiceManagement \
+    -framework Carbon \
     -I"$PROJECT_DIR/src" \
     "$PROJECT_DIR"/src/*.m \
     -o "$MACOS_DIR/$APP_NAME"
