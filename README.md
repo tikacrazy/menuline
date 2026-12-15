@@ -61,6 +61,7 @@ Sister app: [Taskline](https://github.com/tikacrazy/taskline), a Windows-style t
    ```bash
    xattr -dr com.apple.quarantine /Applications/Menuline.app
    ```
+   Stuck? The [step-by-step guide](https://github.com/tikacrazy/tikacrazy/blob/main/help/install-mac-apps.md) ([Tiếng Việt](https://github.com/tikacrazy/tikacrazy/blob/main/help/install-mac-apps.vi.md)) explains every message macOS shows, and why it may ask for your password.
 
 On first launch Menuline turns on **Launch at Login** so it is there after a restart. You can turn this off from its right-click menu at any time.
 
