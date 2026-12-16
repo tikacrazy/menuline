@@ -393,15 +393,21 @@ typedef NS_ENUM(NSInteger, MenulineState) {
 }
 
 // A menu from any app is open (menus are windows at the pop-up menu level).
+// Ignore invisible / 1px helper windows (e.g. Cloudflare WARP keeps a 20x1 alpha=0 window at layer 101).
 - (BOOL)isAnyMenuOpen {
     CFArrayRef list = CGWindowListCopyWindowInfo(kCGWindowListOptionOnScreenOnly, kCGNullWindowID);
     if (!list) return NO;
     BOOL open = NO;
     for (NSDictionary *w in (__bridge NSArray *)list) {
-        if ([w[(id)kCGWindowLayer] intValue] == kCGPopUpMenuWindowLevel) {
-            open = YES;
-            break;
+        if ([w[(id)kCGWindowLayer] intValue] != kCGPopUpMenuWindowLevel) continue;
+        NSNumber *alpha = w[(id)kCGWindowAlpha];
+        if (alpha && alpha.doubleValue <= 0.01) continue;
+        CGRect bounds = CGRectZero;
+        if (CGRectMakeWithDictionaryRepresentation((__bridge CFDictionaryRef)w[(id)kCGWindowBounds], &bounds)) {
+            if (bounds.size.width <= 1.0 || bounds.size.height <= 1.0) continue;
         }
+        open = YES;
+        break;
     }
     CFRelease(list);
     return open;
